@@ -3,27 +3,27 @@
   <div class="admin-layout">
     {{> admin-nav}}
     <main class="admin-main">
-      <header class="admin-topbar"><div><p class="eyebrow text-muted">NEXA / WORKSPACE</p><h1>Good to see you, {{currentAdmin}}.</h1></div><a href="/admin/designs/new" class="btn btn-yellow">Add a design <span>+</span></a></header>
+      <header class="admin-topbar"><div><p class="eyebrow text-muted">DEZELIO / WORKSPACE</p><h1>Good to see you, {{currentAdmin}}.</h1></div><a href="/admin/designs/new" class="btn btn-yellow">Add a project <span>+</span></a></header>
       {{> alerts}}
       <section class="stats-grid" aria-label="Studio overview">
-        <article class="stat-card"><span>Portfolio designs</span><strong>{{stats.designCount}}</strong><i class="bi bi-images"></i></article>
+        <article class="stat-card"><span>Portfolio projects</span><strong>{{stats.designCount}}</strong><i class="bi bi-images"></i></article>
         <article class="stat-card"><span>Categories</span><strong>{{stats.categoryCount}}</strong><i class="bi bi-collection"></i></article>
         <article class="stat-card"><span>New enquiries</span><strong>{{stats.newMessages}}</strong><i class="bi bi-envelope"></i></article>
       </section>
       <div class="admin-columns">
         <section class="admin-panel">
-          <div class="panel-heading"><div><p class="eyebrow text-muted">LATEST ADDITIONS</p><h2>Recent designs</h2></div><a href="/admin/designs">View all ↗</a></div>
+          <div class="panel-heading"><div><p class="eyebrow text-muted">LATEST ADDITIONS</p><h2>Recent projects</h2></div><a href="/admin/designs">View all ↗</a></div>
           {{#if recentDesigns.length}}
             <div class="recent-design-list">
               {{#each recentDesigns}}<a href="/admin/designs/{{_id}}/edit" class="recent-design"><img src="{{imageUrl}}" alt="" loading="lazy"><span><strong>{{title}}</strong><small>{{category.name}}</small></span><i class="bi bi-arrow-up-right"></i></a>{{/each}}
             </div>
-          {{else}}<p class="admin-empty">Your portfolio is ready for its first design.</p>{{/if}}
+          {{else}}<p class="admin-empty">Your portfolio is ready for its first project.</p>{{/if}}
         </section>
         <section class="admin-panel">
           <div class="panel-heading"><div><p class="eyebrow text-muted">INBOX</p><h2>Recent enquiries</h2></div><a href="/admin/contacts">All messages ↗</a></div>
           {{#if recentMessages.length}}
             <div class="message-list">
-              {{#each recentMessages}}<article class="message-snippet"><div><strong>{{name}}</strong><span class="status-pill status-{{status}}">{{status}}</span></div><small>{{email}} · {{service}}</small><p>{{message}}</p></article>{{/each}}
+              {{#each recentMessages}}<article class="message-snippet"><div><strong>{{name}}</strong><span class="status-pill status-{{status}}">{{status}}</span></div><small>{{email}} · {{#if subject}}{{subject}}{{else}}{{service}}{{/if}}</small><p>{{message}}</p></article>{{/each}}
             </div>
           {{else}}<p class="admin-empty">No enquiries yet. Your next great collaboration could be just around the corner.</p>{{/if}}
         </section>

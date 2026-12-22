@@ -4,7 +4,7 @@ const express = require('express');
 const Handlebars = require('handlebars');
 const helmet = require('helmet');
 const session = require('express-session');
-const MongoStore = require('connect-mongo');
+const { MongoStore } = require('connect-mongo');
 const multer = require('multer');
 const mongoose = require('mongoose');
 const { csrfSync } = require('csrf-sync');
@@ -110,7 +110,13 @@ app.use(async (req, res, next) => {
     res.locals.flash = req.session.flash || null;
     delete req.session.flash;
     res.locals.year = new Date().getFullYear();
+    res.locals.siteUrl = (process.env.SITE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+    res.locals.canonicalUrl = `${res.locals.siteUrl}${req.path}`;
+    res.locals.noIndex = req.path.startsWith('/admin');
     res.locals.siteSettings = await SiteSettings.findOne({ key: 'primary' }).lean();
+    if (res.locals.siteSettings && res.locals.siteSettings.instagram === 'nexa.design_studio') {
+      res.locals.siteSettings.instagram = '';
+    }
     next();
   } catch (error) {
     next(error);
@@ -119,7 +125,7 @@ app.use(async (req, res, next) => {
 
 app.use('/', publicRoutes);
 app.use('/admin', adminRoutes);
-app.use((req, res) => res.status(404).render('404', { title: 'Page not found | NEXA' }));
+app.use((req, res) => res.status(404).render('404', { title: 'Page not found | DEZELIO' }));
 
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
@@ -135,7 +141,7 @@ app.use((error, req, res, next) => {
   if (req.xhr || req.is('application/json')) {
     return res.status(status).json({ error: message });
   }
-  res.status(status).render('error', { title: 'Something went wrong | NEXA', errorMessage: message });
+  res.status(status).render('error', { title: 'Something went wrong | DEZELIO', errorMessage: message });
 });
 
 module.exports = app;

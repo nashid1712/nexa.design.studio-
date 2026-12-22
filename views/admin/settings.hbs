@@ -34,7 +34,9 @@
           <input type="hidden" name="_csrf" value="{{csrfToken}}">
           <label for="studioEmail">Contact email</label><input id="studioEmail" name="email" type="email" maxlength="254" value="{{settings.email}}" placeholder="hello@example.com">
           <label for="studioLocation">Location</label><input id="studioLocation" name="location" type="text" maxlength="120" value="{{settings.location}}" placeholder="City, Country">
-          <label for="studioInstagram">Instagram username</label><div class="input-prefix"><span>@</span><input id="studioInstagram" name="instagram" type="text" maxlength="80" value="{{settings.instagram}}" placeholder="nexa.design_studio"></div>
+          <label for="studioInstagram">Instagram username</label><div class="input-prefix"><span>@</span><input id="studioInstagram" name="instagram" type="text" maxlength="80" value="{{settings.instagram}}" placeholder="yourstudio"></div>
+          <label for="studioBehance">Behance profile URL</label><input id="studioBehance" name="behanceUrl" type="url" maxlength="500" value="{{settings.behanceUrl}}" placeholder="https://www.behance.net/yourstudio">
+          <label for="studioLinkedIn">LinkedIn page URL</label><input id="studioLinkedIn" name="linkedinUrl" type="url" maxlength="500" value="{{settings.linkedinUrl}}" placeholder="https://www.linkedin.com/company/yourstudio">
           <label for="studioTagline">Studio tagline</label><input id="studioTagline" name="tagline" type="text" required minlength="2" maxlength="120" value="{{settings.tagline}}">
           <button type="submit" class="btn btn-yellow">Save studio details <span>↗</span></button>
         </form>

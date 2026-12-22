@@ -16,7 +16,7 @@
             {{#each contacts}}
               <article class="inbox-message">
                 <div class="inbox-message-head"><div><h2>{{name}}</h2><a href="mailto:{{email}}">{{email}}</a></div><span class="status-pill status-{{status}}">{{status}}</span></div>
-                <div class="inbox-message-meta"><span>{{service}}</span><span>{{formatDate createdAt}}</span></div>
+                <div class="inbox-message-meta"><span>{{#if subject}}{{subject}} · {{service}}{{else}}{{service}}{{/if}}</span><span>{{formatDate createdAt}}</span></div>
                 <p class="inbox-message-body">{{message}}</p>
                 <div class="inbox-actions">
                   <form method="post" action="/admin/contacts/{{_id}}/status" class="inline-form"><input type="hidden" name="_csrf" value="{{../csrfToken}}"><label class="visually-hidden" for="status-{{_id}}">Update status for {{name}}</label><select id="status-{{_id}}" name="status"><option value="new" {{#if (eq status 'new')}}selected{{/if}}>New</option><option value="read" {{#if (eq status 'read')}}selected{{/if}}>Read</option><option value="archived" {{#if (eq status 'archived')}}selected{{/if}}>Archived</option></select><button class="btn btn-outline-dark btn-sm" type="submit">Update status</button></form>

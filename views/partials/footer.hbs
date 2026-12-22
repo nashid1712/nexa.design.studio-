@@ -1,25 +1,28 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-main">
-      <a class="footer-logo" href="/" aria-label="NEXA Design Studio home">
-        <img src="/images/nexa-logo.png" alt="NEXA Design Studio official logo">
+      <a class="footer-logo" href="/" aria-label="DEZELIO home">
+        <img src="/images/dezelio-lockup.png" alt="DEZELIO">
       </a>
       <div>
-        <p class="eyebrow text-yellow mb-2">DREAM. DESIGN. INSPIRE.</p>
-        <p class="footer-callout">Good design makes<br>people <span>feel something.</span></p>
+        <p class="eyebrow text-yellow mb-2">CREATE BEYOND LIMITS.</p>
+        <p class="footer-callout">Ideas without<br><span>boundaries.</span></p>
       </div>
       <div class="footer-links">
         <a href="/#work">Selected work</a>
         <a href="/about">Our studio</a>
+        <a href="/services">Our services</a>
+        <a href="/portfolio">Portfolio</a>
         <a href="/contact">Get in touch</a>
         {{#if siteSettings.email}}<a href="mailto:{{siteSettings.email}}">{{siteSettings.email}}</a>{{/if}}
-        <a href="https://www.instagram.com/{{siteSettings.instagram}}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        {{#if siteSettings.instagram}}<a href="https://www.instagram.com/{{siteSettings.instagram}}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>{{/if}}
+        {{#if siteSettings.behanceUrl}}<a href="{{siteSettings.behanceUrl}}" target="_blank" rel="noopener noreferrer">Behance ↗</a>{{/if}}
+        {{#if siteSettings.linkedinUrl}}<a href="{{siteSettings.linkedinUrl}}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>{{/if}}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {{year}} NEXA DESIGN STUDIO</span>
-      <span>{{#if siteSettings.tagline}}{{siteSettings.tagline}}{{else}}DREAM · DESIGN · INSPIRE{{/if}}</span>
-      <a href="/admin/login">Studio access</a>
+      <span>© {{year}} DEZELIO GLOBAL CREATIVE STUDIO</span>
+      <span>CREATE BEYOND LIMITS.</span>
     </div>
   </div>
 </footer>

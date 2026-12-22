@@ -1,0 +1,28 @@
+{{> head}}
+<body class="public-page">
+  {{> navbar}}
+  <main>
+    <section class="project-detail section-pad">
+      <div class="container" data-reveal>
+        <a class="project-back text-link-light" href="/portfolio"><span aria-hidden="true">←</span> Back to selected work</a>
+        <div class="project-heading">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> {{design.category.name}}{{#if (eq design.projectType 'concept')}} · CONCEPT PROJECT{{/if}}</p>
+          <h1>{{design.title}}</h1>
+          {{#if design.description}}<p>{{design.description}}</p>{{/if}}
+        </div>
+        <figure class="project-visual">
+          <img src="{{design.imageUrl}}" alt="{{design.title}}" fetchpriority="high">
+          <figcaption>{{design.title}}{{#if (eq design.projectType 'concept')}} — Concept Project{{/if}}</figcaption>
+        </figure>
+        <div class="project-footer">
+          <p>Have an idea of your own? Let’s make it happen.</p>
+          <a class="btn btn-yellow" href="/contact">Start a project <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  {{> footer}}
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

@@ -3,12 +3,12 @@
   <div class="admin-layout">
     {{> admin-nav}}
     <main class="admin-main">
-      <header class="admin-topbar"><div><p class="eyebrow text-muted">YOUR CREATIVE ARCHIVE</p><h1>Manage designs</h1></div><a href="/admin/designs/new" class="btn btn-yellow">Add a design <span>+</span></a></header>
+      <header class="admin-topbar"><div><p class="eyebrow text-muted">YOUR CREATIVE ARCHIVE</p><h1>Manage projects</h1></div><a href="/admin/designs/new" class="btn btn-yellow">Add a project <span>+</span></a></header>
       {{> alerts}}
       <section class="admin-panel design-manager">
         <form class="admin-filters" method="get" action="/admin/designs">
-          <label class="visually-hidden" for="designSearch">Search designs</label>
-          <input id="designSearch" type="search" name="search" value="{{search}}" placeholder="Search designs…">
+          <label class="visually-hidden" for="designSearch">Search projects</label>
+          <input id="designSearch" type="search" name="search" value="{{search}}" placeholder="Search projects…">
           <label class="visually-hidden" for="designCategory">Filter category</label>
           <select id="designCategory" name="category"><option value="">All categories</option>{{#each categories}}<option value="{{_id}}" {{#if (eq ../selectedCategory _id)}}selected{{/if}}>{{name}}</option>{{/each}}</select>
           <button type="submit" class="btn btn-dark">Filter</button>
@@ -18,13 +18,13 @@
             {{#each designs}}
               <article class="manage-design-card">
                 <img src="{{imageUrl}}" alt="{{title}}" loading="lazy">
-                <div class="manage-design-info"><span class="design-category">{{category.name}}</span><h2>{{title}}</h2><p>{{description}}</p>
-                  <div class="manage-actions"><a class="btn btn-outline-dark btn-sm" href="/admin/designs/{{_id}}/edit">Edit design</a><form method="post" action="/admin/designs/{{_id}}/delete" data-confirm="Delete this design from your public portfolio?"><input type="hidden" name="_csrf" value="{{../csrfToken}}"><button type="submit" class="btn btn-link text-danger btn-sm">Delete</button></form></div>
+                <div class="manage-design-info"><span class="design-category">{{category.name}} · {{projectType}}</span><h2>{{title}}</h2><p>{{description}}</p>
+                  <div class="manage-actions"><a class="btn btn-outline-dark btn-sm" href="/admin/designs/{{_id}}/edit">Edit project</a><form method="post" action="/admin/designs/{{_id}}/delete" data-confirm="Delete this project from your public portfolio?"><input type="hidden" name="_csrf" value="{{../csrfToken}}"><button type="submit" class="btn btn-link text-danger btn-sm">Delete</button></form></div>
                 </div>
               </article>
             {{/each}}
           </div>
-        {{else}}<div class="admin-empty"><h2>No designs found</h2><p>Add your first portfolio piece or adjust your search.</p><a href="/admin/designs/new" class="text-link-dark">Add a design ↗</a></div>{{/if}}
+        {{else}}<div class="admin-empty"><h2>No projects found</h2><p>Add your first portfolio piece or adjust your search.</p><a href="/admin/designs/new" class="text-link-dark">Add a project ↗</a></div>{{/if}}
       </section>
     </main>
   </div>

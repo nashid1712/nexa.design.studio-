@@ -1,14 +1,16 @@
 services:
   - type: web
-    name: nexa-design-studio
+    name: dezelio-global-creative-studio
     runtime: node
-    buildCommand: npm install
+    buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
       - key: MONGODB_URI
+        sync: false
+      - key: SITE_URL
         sync: false
       - key: SESSION_SECRET
         generateValue: true

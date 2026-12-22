@@ -1,4 +1,17 @@
 (() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-motion');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((element) => revealObserver.observe(element));
+  }
+
   const cards = Array.from(document.querySelectorAll('[data-lightbox-item]'));
   const lightbox = document.getElementById('lightbox');
   if (!cards.length || !lightbox) return;
@@ -48,5 +61,17 @@
     if (event.key === 'Escape') close();
     if (event.key === 'ArrowLeft') show(activeIndex - 1);
     if (event.key === 'ArrowRight') show(activeIndex + 1);
+    if (event.key === 'Tab') {
+      const controls = Array.from(lightbox.querySelectorAll('button:not([disabled])'));
+      const firstControl = controls[0];
+      const lastControl = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === firstControl) {
+        event.preventDefault();
+        lastControl.focus();
+      } else if (!event.shiftKey && document.activeElement === lastControl) {
+        event.preventDefault();
+        firstControl.focus();
+      }
+    }
   });
 })();

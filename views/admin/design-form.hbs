@@ -3,7 +3,7 @@
   <div class="admin-layout">
     {{> admin-nav}}
     <main class="admin-main">
-      <header class="admin-topbar"><div><p class="eyebrow text-muted">PORTFOLIO / {{#if isNew}}NEW DESIGN{{else}}EDIT DESIGN{{/if}}</p><h1>{{#if isNew}}Add a design{{else}}Edit your design{{/if}}</h1></div><a href="/admin/designs" class="btn btn-outline-dark">← Back to designs</a></header>
+      <header class="admin-topbar"><div><p class="eyebrow text-muted">PORTFOLIO / {{#if isNew}}NEW PROJECT{{else}}EDIT PROJECT{{/if}}</p><h1>{{#if isNew}}Add a project{{else}}Edit your project{{/if}}</h1></div><a href="/admin/designs" class="btn btn-outline-dark">← Back to projects</a></header>
       {{> alerts}}
       {{#unless cloudinaryConfigured}}
         <div class="alert alert-warning upload-config-warning" role="alert">
@@ -14,19 +14,25 @@
         <form method="post" action="{{#if isNew}}/admin/designs{{else}}/admin/designs/{{design._id}}/edit{{/if}}" enctype="multipart/form-data" class="editor-grid" data-image-form>
           <input type="hidden" name="_csrf" value="{{csrfToken}}">
           <div class="editor-fields">
-            <label for="designTitle">Design title</label>
-            <input id="designTitle" name="title" type="text" required minlength="2" maxlength="120" value="{{design.title}}" placeholder="e.g. Summer in the City">
+            <label for="designTitle">Project title</label>
+            <input id="designTitle" name="title" type="text" required minlength="2" maxlength="120" value="{{design.title}}" placeholder="e.g. Form & Field Identity">
             <label for="designCategory">Category</label>
             <select id="designCategory" name="category" required>
               <option value="" disabled {{#if isNew}}selected{{/if}}>Choose a category</option>
               {{#each categories}}<option value="{{_id}}" {{#if (eq ../design.category _id)}}selected{{/if}}>{{name}}</option>{{/each}}
+            </select>
+            <label for="projectType">Project type</label>
+            <select id="projectType" name="projectType" required>
+              <option value="unclassified" {{#if (eq design.projectType 'unclassified')}}selected{{/if}}>Unclassified</option>
+              <option value="concept" {{#if (eq design.projectType 'concept')}}selected{{/if}}>Concept Project</option>
+              <option value="client" {{#if (eq design.projectType 'client')}}selected{{/if}}>Client Project</option>
             </select>
             <label for="designDescription">Description <span class="label-optional">OPTIONAL</span></label>
             <textarea id="designDescription" name="description" rows="5" maxlength="1000" placeholder="A short note about the idea or the brief.">{{design.description}}</textarea>
             <label for="designImage">Artwork image {{#unless isNew}}<span class="label-optional">OPTIONAL — LEAVE BLANK TO KEEP CURRENT</span>{{/unless}}</label>
             <input id="designImage" name="image" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" {{#if isNew}}required{{/if}} data-image-input>
             <p class="field-help">JPG, JPEG, PNG or WebP · Up to 10 MB. Images are stored securely in Cloudinary.</p>
-            <button type="submit" class="btn btn-yellow btn-lg">{{#if isNew}}Publish design{{else}}Save changes{{/if}} <span aria-hidden="true">↗</span></button>
+            <button type="submit" class="btn btn-yellow btn-lg">{{#if isNew}}Publish project{{else}}Save changes{{/if}} <span aria-hidden="true">↗</span></button>
             <p class="upload-status" data-upload-status role="status" aria-live="polite" hidden></p>
             <progress class="upload-progress" data-upload-progress max="100" value="0" aria-label="Image upload progress" hidden></progress>
             <div class="alert alert-warning upload-error" data-upload-error role="alert" hidden></div>

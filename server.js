@@ -15,7 +15,7 @@ async function start() {
   await connectDatabase();
   await seedInitialData();
   const app = require('./app');
-  app.listen(port, () => console.log(`NEXA Design Studio is listening on port ${port}.`));
+  app.listen(port, () => console.log(`DEZELIO is listening on port ${port}.`));
 }
 
 start().catch((error) => {

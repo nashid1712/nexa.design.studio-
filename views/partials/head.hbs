@@ -4,7 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111111">
+  <meta name="description" content="{{#if description}}{{description}}{{else}}DEZELIO is a global creative studio building thoughtful brands and digital experiences. Create beyond limits.{{/if}}">
+  {{#if noIndex}}<meta name="robots" content="noindex, nofollow">{{else}}<link rel="canonical" href="{{canonicalUrl}}">{{/if}}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DEZELIO">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{#if description}}{{description}}{{else}}DEZELIO is a global creative studio building thoughtful brands and digital experiences. Create beyond limits.{{/if}}">
+  <meta property="og:url" content="{{canonicalUrl}}">
+  <meta property="og:image" content="{{#if ogImage}}{{ogImage}}{{else}}{{siteUrl}}/images/dezelio-primary.png{{/if}}">
+  <meta property="og:image:alt" content="DEZELIO — Create Beyond Limits">
+  <meta name="twitter:card" content="summary_large_image">
   <title>{{title}}</title>
+  <link rel="icon" type="image/png" href="/images/dezelio-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">

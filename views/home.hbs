@@ -7,25 +7,25 @@
     <section class="hero-section">
       <div class="hero-grid container">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> INDEPENDENT CREATIVE STUDIO</p>
-          <h1>Ideas made<br>to <span>stand out.</span></h1>
-          <p class="hero-lede">We turn bold thinking into thoughtful visuals. Brand identities, digital content and print that make your next big idea impossible to ignore.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> GLOBAL CREATIVE STUDIO</p>
+          <h1>CREATE<br>BEYOND <span>LIMITS.</span></h1>
+          <p class="hero-lede">We shape bold ideas into thoughtful identities and digital experiences — made to move brands forward, wherever they’re going.</p>
           <div class="hero-actions">
-            <a class="btn btn-yellow btn-lg" href="#work">Explore our work <span aria-hidden="true">↘</span></a>
+            <a class="btn btn-yellow btn-lg" href="/portfolio">Explore our work <span aria-hidden="true">↘</span></a>
             <a class="text-link-light" href="/contact">Let’s talk <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-social">
+          {{#if settings.instagram}}<div class="hero-social">
             <span>FOLLOW OUR JOURNEY</span>
             <a href="https://www.instagram.com/{{settings.instagram}}" target="_blank" rel="noopener noreferrer">@{{settings.instagram}}</a>
-          </div>
+          </div>{{/if}}
         </div>
-        <div class="hero-art" aria-label="NEXA Design Studio">
+        <div class="hero-art" aria-label="DEZELIO creative studio">
           <div class="hero-art-orbit orbit-one"></div>
           <div class="hero-art-orbit orbit-two"></div>
           <div class="hero-art-disc"></div>
-          <div class="hero-art-word">N<span>×</span></div>
-          <div class="hero-art-caption">DREAM <span>·</span> DESIGN <span>·</span> INSPIRE</div>
-          <div class="hero-art-index">N° 01 / STUDIO</div>
+          <div class="hero-art-word">D</div>
+          <div class="hero-art-caption">CREATE <span>·</span> BEYOND <span>·</span> LIMITS</div>
+          <div class="hero-art-index">D° 01 / STUDIO</div>
         </div>
       </div>
       <div class="hero-bottom container">
@@ -39,10 +39,10 @@
       <div class="container intro-grid">
         <p class="eyebrow text-muted">A LITTLE ABOUT US <span class="section-number">01 / 04</span></p>
         <div>
-          <h2 class="display-heading">Design for brands<br>with <span class="text-yellow">something to say.</span></h2>
+          <h2 class="display-heading">Ideas made<br>to <span class="text-yellow">move you forward.</span></h2>
           <div class="intro-bottom">
-            <p>NEXA is an independent design studio building visual identities and creative assets with clarity, character and purpose. We believe great design should look exceptional — and work even harder.</p>
-            <a href="/about" class="circle-link" aria-label="Read about NEXA">↗</a>
+            <p>DEZELIO is a global creative studio building visual identities and digital experiences with clarity, character and purpose. We believe great design should look exceptional — and work even harder.</p>
+            <a href="/about" class="circle-link" aria-label="Read about DEZELIO">↗</a>
           </div>
         </div>
       </div>
@@ -53,18 +53,14 @@
         <div class="section-heading-row">
           <div>
             <p class="eyebrow text-muted">WHAT WE MAKE <span class="section-number">02 / 04</span></p>
-            <h2 class="display-heading">Creative, by <span class="text-yellow">design.</span></h2>
+            <h2 class="display-heading">Ideas into <span class="text-yellow">impact.</span></h2>
           </div>
           <p class="section-aside">The right visual can change how a brand is seen, remembered and shared.</p>
         </div>
         <div class="services-grid">
-          <article class="service-card"><span class="service-index">01</span><i class="bi bi-easel2"></i><h3>Poster Design</h3><p>Concept-led visuals that command attention in print and on screen.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-index">02</span><i class="bi bi-person-vcard"></i><h3>Visiting Cards</h3><p>A considered first impression, designed to leave a lasting one.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-index">03</span><i class="bi bi-instagram"></i><h3>Instagram Posts</h3><p>Social-first creative that gives your feed a distinct point of view.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-index">04</span><i class="bi bi-calendar-event"></i><h3>Event Posters</h3><p>Big-moment communication with energy, clarity and impact.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-index">05</span><i class="bi bi-envelope-paper"></i><h3>Invitations</h3><p>Personal, polished invitations for moments worth celebrating.</p><span class="service-arrow">↗</span></article>
-          <article class="service-card"><span class="service-index">06</span><i class="bi bi-play-btn"></i><h3>YouTube Thumbnails</h3><p>Bold, clickable covers that make the next view feel irresistible.</p><span class="service-arrow">↗</span></article>
+          {{#each services}}<article class="service-card" data-reveal><span class="service-index">{{index}}</span><i class="bi {{icon}}" aria-hidden="true"></i><h3>{{title}}</h3><p>{{description}}</p><a class="service-arrow" href="/services" aria-label="Explore {{title}}">↗</a></article>{{/each}}
         </div>
+        <a class="text-link-light service-more" href="/services">Explore all services <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -78,26 +74,26 @@
           <p class="section-aside">A selection of ideas brought to life, with every detail made to matter.</p>
         </div>
         <div class="portfolio-filters" aria-label="Filter portfolio by category">
-          <a class="{{#unless selectedCategory}}active{{/unless}}" href="/#work" aria-current="{{#unless selectedCategory}}true{{/unless}}">All work</a>
-          {{#each categories}}
-            <a class="{{#if (eq ../selectedCategory slug)}}active{{/if}}" href="/?category={{slug}}#work" aria-current="{{#if (eq ../selectedCategory slug)}}true{{/if}}">{{name}}</a>
-          {{/each}}
+          <a class="{{#unless selectedCategory}}active{{/unless}}" href="/#work" aria-current="{{#unless selectedCategory}}true{{/unless}}">Featured</a>
+          <a href="/portfolio">View all projects ↗</a>
         </div>
         {{#if designs.length}}
           <div class="portfolio-grid" id="portfolioGrid">
             {{#each designs}}
-              <button class="portfolio-card" type="button" data-lightbox-item data-image="{{imageUrl}}" data-title="{{title}}" data-description="{{description}}" aria-label="Preview {{title}}">
+              <article class="portfolio-card" data-reveal>
+                <button class="portfolio-image-button" type="button" data-lightbox-item data-image="{{imageUrl}}" data-title="{{title}}" data-description="{{description}}" aria-label="Preview {{title}}">
                 <span class="portfolio-image-wrap">
                   <img src="{{imageUrl}}" alt="{{title}}" loading="lazy">
                   <span class="portfolio-overlay"><span>View project <i class="bi bi-arrow-up-right"></i></span></span>
                 </span>
-                <span class="portfolio-meta"><span><strong>{{title}}</strong><small>{{category.name}}</small></span><i class="bi bi-arrow-up-right"></i></span>
-              </button>
+                </button>
+                <span class="portfolio-meta"><span><a href="/work/{{_id}}"><strong>{{title}}</strong></a><small>{{category.name}}{{#if (eq projectType 'concept')}} · Concept Project{{/if}}</small></span><a href="/work/{{_id}}" aria-label="View {{title}} project">↗</a></span>
+              </article>
             {{/each}}
           </div>
         {{else}}
           <div class="portfolio-empty">
-            <span class="empty-mark">N.</span>
+            <span class="empty-mark">D.</span>
             <h3>{{#if selectedCategory}}Nothing in this collection just yet.{{else}}A fresh canvas.{{/if}}</h3>
             <p>New work is on its way. In the meantime, tell us what you’re imagining.</p>
             <a class="text-link-dark" href="/contact">Start a conversation <span aria-hidden="true">↗</span></a>
@@ -108,9 +104,9 @@
 
     <section class="manifesto-section">
       <div class="container manifesto-inner">
-        <p class="eyebrow">THE NEXA APPROACH</p>
-        <p class="manifesto">{{settings.tagline}}</p>
-        <p>Good work starts with a brave idea — and gets better with every detail.</p>
+        <p class="eyebrow">THE DEZELIO APPROACH</p>
+        <p class="manifesto">{{#if settings.tagline}}{{settings.tagline}}{{else}}CREATE BEYOND LIMITS.{{/if}}</p>
+        <p>Big ideas. Thoughtful craft. Creative without boundaries.</p>
       </div>
     </section>
 

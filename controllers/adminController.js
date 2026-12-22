@@ -9,11 +9,18 @@ const { deleteImage, isConfigured, uploadImage } = require('../config/cloudinary
 const { validateRequest } = require('../middleware/validation');
 const slugify = require('../utils/slugify');
 const detectImageMime = require('../utils/image-signature');
-const DUMMY_PASSWORD_HASH = bcrypt.hashSync('nexa-no-user-placeholder', 12);
+const DUMMY_PASSWORD_HASH = bcrypt.hashSync('dezelio-no-user-placeholder', 12);
+
+function includeProjectTypes(projects) {
+  return projects.map((project) => ({
+    ...project,
+    projectType: project.projectType || 'unclassified'
+  }));
+}
 
 async function renderLogin(req, res) {
   if (req.session.adminId) return res.redirect('/admin');
-  return res.render('admin/login', { title: 'Admin sign in | NEXA' });
+  return res.render('admin/login', { title: 'Admin sign in | DEZELIO' });
 }
 
 async function login(req, res, next) {
@@ -64,9 +71,9 @@ async function dashboard(req, res, next) {
       Contact.find().sort({ createdAt: -1 }).limit(5).lean()
     ]);
     res.render('admin/dashboard', {
-      title: 'Dashboard | NEXA',
+      title: 'Dashboard | DEZELIO',
       stats: { designCount, categoryCount, newMessages },
-      recentDesigns,
+      recentDesigns: includeProjectTypes(recentDesigns),
       recentMessages
     });
   } catch (error) {
@@ -92,8 +99,8 @@ async function listDesigns(req, res, next) {
       Category.find().sort({ sortOrder: 1, name: 1 }).lean()
     ]);
     res.render('admin/designs', {
-      title: 'Manage designs | NEXA',
-      designs,
+      title: 'Manage projects | DEZELIO',
+      designs: includeProjectTypes(designs),
       categories,
       search,
       selectedCategory: categoryId
@@ -107,7 +114,7 @@ async function renderNewDesign(req, res, next) {
   try {
     const categories = await Category.find().sort({ sortOrder: 1, name: 1 }).lean();
     res.render('admin/design-form', {
-      title: 'Add a design | NEXA',
+      title: 'Add a project | DEZELIO',
       categories,
       isNew: true,
       cloudinaryConfigured: isConfigured
@@ -125,7 +132,7 @@ async function renderEditDesign(req, res, next) {
     ]);
     if (!design) return res.status(404).render('404', { title: 'Not found' });
     return res.render('admin/design-form', {
-      title: 'Edit design | NEXA',
+      title: 'Edit project | DEZELIO',
       design,
       categories,
       isNew: false,
@@ -140,6 +147,7 @@ const designFields = [
   body('title').trim().isLength({ min: 2, max: 120 }).withMessage('Title must be 2–120 characters.'),
   body('description').trim().isLength({ max: 1000 }).withMessage('Description must be at most 1000 characters.'),
   body('category').isMongoId().withMessage('Choose a valid category.'),
+  body('projectType').isIn(['unclassified', 'concept', 'client']).withMessage('Choose a project type.'),
   validateRequest
 ];
 
@@ -191,6 +199,7 @@ async function createDesign(req, res, next) {
       title: req.body.title,
       description: req.body.description,
       category: req.body.category,
+      projectType: req.body.projectType,
       imageUrl: uploaded.secure_url,
       cloudinaryPublicId: uploaded.public_id
     });
@@ -228,6 +237,7 @@ async function updateDesign(req, res, next) {
     design.title = req.body.title;
     design.description = req.body.description;
     design.category = req.body.category;
+    design.projectType = req.body.projectType;
     if (uploaded) {
       design.imageUrl = uploaded.secure_url;
       design.cloudinaryPublicId = uploaded.public_id;
@@ -285,7 +295,7 @@ async function removeDesign(req, res, next) {
 async function listCategories(req, res, next) {
   try {
     const categories = await Category.find().sort({ sortOrder: 1, name: 1 }).lean();
-    res.render('admin/categories', { title: 'Manage categories | NEXA', categories });
+    res.render('admin/categories', { title: 'Manage categories | DEZELIO', categories });
   } catch (error) {
     next(error);
   }
@@ -340,7 +350,7 @@ async function listContacts(req, res, next) {
       ? { status: req.query.status }
       : {};
     const contacts = await Contact.find(filter).sort({ createdAt: -1 }).lean();
-    res.render('admin/contacts', { title: 'Contact messages | NEXA', contacts, selectedStatus: req.query.status || '' });
+    res.render('admin/contacts', { title: 'Contact messages | DEZELIO', contacts, selectedStatus: req.query.status || '' });
   } catch (error) {
     next(error);
   }
@@ -380,7 +390,11 @@ async function renderSettings(req, res, next) {
       SiteSettings.findOne({ key: 'primary' }).lean(),
       Admin.findById(req.session.adminId).select('username email createdAt').lean()
     ]);
-    res.render('admin/settings', { title: 'Studio settings | NEXA', settings, adminAccount });
+    if (settings) {
+      if (settings.tagline === 'DREAM. DESIGN. INSPIRE.') settings.tagline = 'CREATE BEYOND LIMITS.';
+      if (settings.instagram === 'nexa.design_studio') settings.instagram = '';
+    }
+    res.render('admin/settings', { title: 'Studio settings | DEZELIO', settings, adminAccount });
   } catch (error) {
     next(error);
   }
@@ -389,7 +403,9 @@ async function renderSettings(req, res, next) {
 const settingsValidation = [
   body('email').optional({ checkFalsy: true }).trim().isEmail().withMessage('Enter a valid contact email.'),
   body('location').trim().isLength({ max: 120 }).withMessage('Location must be at most 120 characters.'),
-  body('instagram').trim().matches(/^@?[A-Za-z0-9._]{1,30}$/).withMessage('Use a valid Instagram username.'),
+  body('instagram').optional({ checkFalsy: true }).trim().matches(/^@?[A-Za-z0-9._]{1,30}$/).withMessage('Use a valid Instagram username.'),
+  body('behanceUrl').optional({ checkFalsy: true }).trim().isURL({ require_protocol: true, protocols: ['https'] }).withMessage('Enter a valid HTTPS Behance URL.'),
+  body('linkedinUrl').optional({ checkFalsy: true }).trim().isURL({ require_protocol: true, protocols: ['https'] }).withMessage('Enter a valid HTTPS LinkedIn URL.'),
   body('tagline').trim().isLength({ min: 2, max: 120 }).withMessage('Tagline must be 2–120 characters.'),
   validateRequest
 ];
@@ -402,7 +418,9 @@ async function saveSettings(req, res, next) {
         $set: {
           email: req.body.email,
           location: req.body.location,
-          instagram: req.body.instagram.replace(/^@/, ''),
+          instagram: (req.body.instagram || '').replace(/^@/, ''),
+          behanceUrl: req.body.behanceUrl || '',
+          linkedinUrl: req.body.linkedinUrl || '',
           tagline: req.body.tagline
         },
         $setOnInsert: { key: 'primary' }

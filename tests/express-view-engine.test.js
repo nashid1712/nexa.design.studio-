@@ -15,6 +15,6 @@ test('Express renders an HBS page and its registered partials', async () => {
   });
 
   assert.match(html, /<title>Template engine test<\/title>/);
-  assert.match(html, /NEXA Design Studio official logo/);
+  assert.match(html, /DEZELIO/);
   assert.match(html, /Back to the studio/);
 });

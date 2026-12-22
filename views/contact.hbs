@@ -11,7 +11,7 @@
       </div>
     </section>
     <section class="contact-section section-pad">
-      <div class="container contact-grid">
+      <div class="container contact-grid" data-reveal>
         <div class="contact-details">
           <p class="eyebrow text-muted">GET IN TOUCH <span class="section-number">04 / 04</span></p>
           <h2 class="display-heading">Good things<br>start with <span class="text-yellow">hello.</span></h2>
@@ -19,7 +19,9 @@
           <div class="contact-detail-list">
             {{#if settings.email}}<a href="mailto:{{settings.email}}"><span>Email</span><strong>{{settings.email}}</strong><i class="bi bi-arrow-up-right"></i></a>{{/if}}
             {{#if settings.location}}<div><span>Location</span><strong>{{settings.location}}</strong><i class="bi bi-geo-alt"></i></div>{{/if}}
-            <a href="https://www.instagram.com/{{settings.instagram}}" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>@{{settings.instagram}}</strong><i class="bi bi-arrow-up-right"></i></a>
+            {{#if settings.instagram}}<a href="https://www.instagram.com/{{settings.instagram}}" target="_blank" rel="noopener noreferrer"><span>Instagram</span><strong>@{{settings.instagram}}</strong><i class="bi bi-arrow-up-right"></i></a>{{/if}}
+            {{#if settings.behanceUrl}}<a href="{{settings.behanceUrl}}" target="_blank" rel="noopener noreferrer"><span>Behance</span><strong>Visit our profile</strong><i class="bi bi-arrow-up-right"></i></a>{{/if}}
+            {{#if settings.linkedinUrl}}<a href="{{settings.linkedinUrl}}" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><strong>Connect with us</strong><i class="bi bi-arrow-up-right"></i></a>{{/if}}
           </div>
         </div>
         <form class="contact-form" method="post" action="/contact">
@@ -28,13 +30,15 @@
           <input id="contactName" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" placeholder="How should we address you?">
           <label for="contactEmail">Email address</label>
           <input id="contactEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+          <label for="contactSubject">Subject</label>
+          <input id="contactSubject" name="subject" type="text" required minlength="2" maxlength="150" placeholder="What can we help you create?">
           <label for="contactService">What do you need?</label>
           <select id="contactService" name="service" required>
             <option value="" selected disabled>Select a service</option>
-            {{#each categories}}<option value="{{name}}">{{name}}</option>{{/each}}
+            {{#each services}}<option value="{{title}}">{{title}}</option>{{/each}}
             <option value="Something else">Something else</option>
           </select>
-          <label for="contactMessage">Tell us a little more</label>
+          <label for="contactMessage">Your message</label>
           <textarea id="contactMessage" name="message" rows="5" required minlength="10" maxlength="3000" placeholder="The big idea, the small details, your timeline — whatever feels useful."></textarea>
           <button type="submit" class="btn btn-yellow btn-lg">Send your enquiry <span aria-hidden="true">↗</span></button>
           <p class="form-privacy">Your details are only used to respond to your enquiry.</p>
@@ -44,5 +48,6 @@
   </main>
   {{> footer}}
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>
